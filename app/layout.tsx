@@ -85,9 +85,6 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${lora.variable} ${outfit.variable} h-full antialiasedScroll`}
     >
-      <head>
-        <meta name="impact-site-verification" value="dc749584-c500-4202-8f68-62133a110eac" />
-      </head>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans">
         {gtmId && (
           <noscript>
