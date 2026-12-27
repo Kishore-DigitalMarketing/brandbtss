@@ -16,10 +16,10 @@ export default function Header() {
   };
 
   const navLinks = [
-    { label: "Home & Kitchen", href: "/roundup/best-home-kitchen-amazon", icon: Home },
+    { label: "Shop by category", href: "/shop", icon: Home },
     { label: "Smart Home", href: "/roundup/best-smart-home-appliances", icon: Zap },
     { label: "Electronics", href: "/roundup/best-electronics-gadgets-amazon", icon: Cpu },
-    { label: "Clothing", href: "/roundup/best-clothing-accessories-amazon", icon: Shirt },
+    { label: "Instagram picks", href: "/ig", icon: Shirt },
     { label: "Freelancer Tools", href: "/roundup/best-pm-tools", icon: Briefcase },
   ];
 
@@ -68,11 +68,11 @@ export default function Header() {
 
             {/* Highlighted CTA */}
             <Link
-              href="/roundup/best-electronics-gadgets-amazon"
+              href="/shop"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white hover:bg-primary-hover hover:shadow-md hover:shadow-primary/10 active:scale-95 transition-all"
             >
               <TrendingUp className="h-3.5 w-3.5" />
-              Top Amazon Picks
+              Compare Products
             </Link>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function Header() {
               onClick={handleLinkClick}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-primary-hover"
             >
-              Top Amazon Picks
+              Compare Products
             </Link>
           </nav>
         </div>
