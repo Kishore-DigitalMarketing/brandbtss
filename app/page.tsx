@@ -15,14 +15,14 @@ import { formatINR } from "@/lib/utils";
 export const revalidate = 3600; // 1-hour cache revalidation (ISR)
 
 export const metadata: Metadata = {
-  title: "BrandBTSS | Honest Independent Software & Product Reviews",
-  description: "Explore unbiased product reviews, side-by-side comparisons, and active discount coupon deals on web hosting, email marketing, and tech accessories.",
+  title: "BrandBTSS | India Product Comparisons & Buying Guides",
+  description: "Compare practical desk setup gear, smart home appliances and grooming tools with transparent product guides for India.",
   alternates: {
     canonical: "https://brandbtss.com",
   },
   openGraph: {
     title: "BrandBTSS | Honest Independent Software & Product Reviews",
-    description: "Explore unbiased product reviews, side-by-side comparisons, and active discount coupon deals on web hosting, email marketing, and tech accessories.",
+    description: "Compare practical desk setup gear, smart home appliances and grooming tools with transparent product guides for India.",
     url: "https://brandbtss.com",
     siteName: "BrandBTSS",
     locale: "en_US",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "BrandBTSS | Honest Independent Software & Product Reviews",
-    description: "Explore unbiased product reviews, side-by-side comparisons, and active discount coupon deals on web hosting, email marketing, and tech accessories.",
+    description: "Compare practical desk setup gear, smart home appliances and grooming tools with transparent product guides for India.",
     creator: "@brandbtss",
   },
   verification: {
@@ -117,11 +117,11 @@ export default async function Home() {
   const homeFAQs = [
     {
       question: "Are your product reviews independent and unbiased?",
-      answer: "Yes, 100%. Our editorial team independently selects, orders, and tests products. We are not paid by brands for positive reviews. We earn commissions only when readers click our affiliate links — this never influences our ratings or recommendations."
+      answer: "Our guides are intended to help you compare options based on clearly described criteria. Some links may earn commissions. We aim to explain selection criteria clearly and distinguish research from any firsthand testing."
     },
     {
       question: "How do you pick which Amazon products to review?",
-      answer: "We analyze Amazon bestseller lists, verified customer feedback patterns, and category search trends. We look for products with consistent 4+ star verified purchase ratings, strong seller history, and genuine buyer feedback — then we order and test them ourselves."
+      answer: "We prioritize product relevance, published specifications, buyer needs and clearly documented selection criteria. Firsthand testing is only claimed where verified."
     },
     {
       question: "Do your Amazon affiliate links cost the buyer extra?",
@@ -129,7 +129,7 @@ export default async function Home() {
     },
     {
       question: "What product categories do you cover?",
-      answer: "We cover Home & Kitchen, Smart Home Appliances, Electronics & Gadgets, Clothing & Accessories, and Freelancer Productivity Tools. Each category has a dedicated roundup guide with rated product reviews and direct Amazon buy links."
+      answer: "Our primary focus is work-from-home desk gear, smart home and air-quality appliances, and personal care and grooming products."
     }
   ];
 
@@ -143,7 +143,7 @@ export default async function Home() {
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <div className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 px-3.5 py-1 text-xs font-black text-primary uppercase tracking-wider">
             <Sparkles className="h-3.5 w-3.5 text-primary" />
-            Independently Tested Amazon Product Reviews
+            Independent Buying Guides for India
           </div>
           <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-slate-900">
             Real Reviews. Better Buys.<br />
@@ -152,7 +152,7 @@ export default async function Home() {
             </span>
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed font-serif">
-            We hand-pick, test, and honestly rate the best Amazon products across Home &amp; Kitchen, Smart Home Appliances, Electronics, Clothing &amp; Accessories, and Freelancer Tools — so every purchase you make is backed by real expert research.
+            Research desk setups, home air quality and grooming appliances with clear comparisons, essential specifications and transparent merchant links.
           </p>
 
           {/* Category Quick Nav */}
