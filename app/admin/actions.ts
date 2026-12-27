@@ -28,10 +28,10 @@ async function verifyAdminAuth() {
   
   try {
     const [user, pwd] = atob(authValue).split(":");
-    const adminUser = process.env.ADMIN_USER || "admin";
-    const adminPassword = process.env.ADMIN_PASSWORD || "password123";
+    const adminUser = process.env.ADMIN_USER;
+    const adminPassword = process.env.ADMIN_PASSWORD;
     
-    if (user !== adminUser || pwd !== adminPassword) {
+    if (!adminUser || !adminPassword || user !== adminUser || pwd !== adminPassword) {
       throw new Error("Unauthorized: Invalid admin credentials.");
     }
   } catch (e) {
@@ -569,10 +569,10 @@ export async function adminLogin(prevState: any, formData: FormData) {
   const username = formData.get("username") as string;
   const password = formData.get("password") as string;
 
-  const adminUser = process.env.ADMIN_USER || "admin";
-  const adminPassword = process.env.ADMIN_PASSWORD || "password123";
+  const adminUser = process.env.ADMIN_USER;
+  const adminPassword = process.env.ADMIN_PASSWORD;
 
-  if (username === adminUser && password === adminPassword) {
+  if (adminUser && adminPassword && username === adminUser && password === adminPassword) {
     const authValue = btoa(`${username}:${password}`);
     const cookieStore = await cookies();
     cookieStore.set("admin_token", authValue, {
