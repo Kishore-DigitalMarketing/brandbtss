@@ -4,7 +4,7 @@
 Next.js App Router, PostgreSQL/Prisma product/article/comparison CRUD, Sanity content support, admin console, structured data, sitemap, and multiple affiliate redirect paths.
 
 ## Release blockers
-- Configure `DATABASE_URL`, `ADMIN_USER`, `ADMIN_PASSWORD`, and `CRON_SECRET` as production secrets. Never use defaults.
+- Configure `DATABASE_URL`, `ADMIN_USER`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` (32+ random characters), and `CRON_SECRET` as production secrets. Never use defaults.
 - Migrate the PostgreSQL schema and verify data; the committed `prisma/dev.db` is SQLite-format and does not match the PostgreSQL schema.
 - Populate only verified merchant links from approved affiliate network accounts. Replace placeholder links.
 - Set `AMAZON_ASSOCIATE_TAG` to your approved Amazon India Associates tracking tag. Check Amazon Associates current terms for redirects, tagging, disclosures and use of product imagery/prices.
