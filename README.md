@@ -107,3 +107,5 @@ Outbound affiliate links are routed through `/go/{affiliateSlug}` for cloaking a
 ## Netlify Deployment
 
 The repository defines `npm run build` and `.next` in `netlify.toml` for the Next.js runtime (not a static export). Configure the same environment variables as Vercel, including `DATABASE_URL` for database-backed routes and admin secrets for authenticated functionality.
+
+The Next.js adapter is pinned explicitly because the deploy preview logs showed a raw `.next` upload with zero functions and HTTP 404. Verify that subsequent Netlify deploys package the server runtime, not just the build directory.

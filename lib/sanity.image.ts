@@ -1,8 +1,8 @@
-import imageUrlBuilder from "@sanity/image-url";
+import { createImageUrlBuilder } from "@sanity/image-url";
 import { client } from "./sanity.client";
 import { SanityImageSource } from "@sanity/image-url";
 
-const builder = imageUrlBuilder(client);
+const builder = createImageUrlBuilder(client);
 
 // Safe image builder that falls back to empty URLs rather than crashing when Sanity is not configured
 export function urlFor(source: SanityImageSource) {
