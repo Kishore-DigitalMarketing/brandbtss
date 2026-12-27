@@ -24,8 +24,8 @@ export function proxy(req: NextRequest) {
   }
   // 3. Protect all routes under /admin
   if (url.pathname.startsWith("/admin")) {
-    const adminUser = process.env.ADMIN_USER || "admin";
-    const adminPassword = process.env.ADMIN_PASSWORD || "password123";
+    const adminUser = process.env.ADMIN_USER;
+    const adminPassword = process.env.ADMIN_PASSWORD;
 
     let isAuthenticated = false;
     let authValue = "";
@@ -45,7 +45,7 @@ export function proxy(req: NextRequest) {
     if (authValue) {
       try {
         const [user, pwd] = atob(authValue).split(":");
-        if (user === adminUser && pwd === adminPassword) {
+        if (adminUser && adminPassword && user === adminUser && pwd === adminPassword) {
           isAuthenticated = true;
         }
       } catch (e) {
