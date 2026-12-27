@@ -18,7 +18,7 @@ function base64url(bytes: Uint8Array) {
   for (const byte of bytes) raw += String.fromCharCode(byte);
   return btoa(raw).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
 }
-function decode64url(s: string): Uint8Array {
+function decode64url(s: string): Uint8Array<ArrayBuffer> {
   const normalized = s.replace(/-/g, "+").replace(/_/g, "/");
   const raw = atob(normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "="));
   return Uint8Array.from(raw, c => c.charCodeAt(0));
