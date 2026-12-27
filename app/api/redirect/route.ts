@@ -7,13 +7,25 @@ export async function GET(request: NextRequest) {
   const network = searchParams.get("network");
   const url = searchParams.get("url");
 
-  if (!url) {
+  if (!productId || !network || !url) {
     return NextResponse.json({ error: "Missing redirect URL" }, { status: 400 });
   }
 
   // Validate affiliate URL domain to prevent Open Redirect vulnerability
   try {
     const parsedUrl = new URL(url);
+    if (parsedUrl.protocol !== "https:") {
+      return NextResponse.json({ error: "HTTPS destinations only." }, { status: 400 });
+    }
+
+    const product = await db.product.findUnique({ where: { id: productId }, select: { affiliateUrls: true, status: true } });
+    if (!product || product.status !== "active") {
+      return NextResponse.json({ error: "Affiliate product not found." }, { status: 404 });
+    }
+    const links: Array<{network: string; url: string}> = JSON.parse(product.affiliateUrls);
+    if (!links.some(link => link.network === network && link.url === url)) {
+      return NextResponse.json({ error: "Unrecognized affiliate destination." }, { status: 400 });
+    }
     const hostname = parsedUrl.hostname.toLowerCase();
     
     // Strict Whitelist check
@@ -31,8 +43,6 @@ export async function GET(request: NextRequest) {
     ];
 
     const isWhitelisted =
-      hostname === "localhost" ||
-      hostname === "127.0.0.1" ||
       whitelist.some(domain => hostname === domain || hostname.endsWith("." + domain));
       
     if (!isWhitelisted) {
@@ -56,6 +66,7 @@ export async function GET(request: NextRequest) {
         data: {
           productId,
           affiliateNetwork: network,
+          affiliateUrl: url,
           ip,
           userAgent,
         },
