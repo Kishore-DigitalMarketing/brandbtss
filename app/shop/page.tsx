@@ -29,6 +29,7 @@ export default async function ShopPage() {
       </div>
     </section>
     <div className="mx-auto max-w-6xl px-4 py-12 space-y-16">
+      <Link href="/guides/philips-ac0920-vs-ac3221" className="block rounded-2xl border border-indigo-200 bg-white p-6 shadow-sm hover:border-indigo-400"><p className="text-xs font-bold uppercase tracking-wide text-indigo-700">New air quality guide</p><h2 className="mt-2 text-2xl font-black">Philips AC0920 vs AC3221</h2><p className="mt-2 text-sm text-slate-600">Which room size suits each model? Compare CADR, filtration and replacement-filter considerations.</p></Link>
       {pillars.map((pillar,index) => {
         const matches = products.filter(p => {
           const searchable = `${p.name} ${p.brand} ${p.categorySlug}`.toLowerCase();
