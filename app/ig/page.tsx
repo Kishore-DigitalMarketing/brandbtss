@@ -43,6 +43,7 @@ export default async function InstagramShop() {
       </section>
       <section className="space-y-3" aria-labelledby="guides-title">
         <h2 id="guides-title" className="text-xl font-extrabold">Latest buying guides</h2>
+        <Link href="/guides/philips-ac0920-vs-ac3221" className="block rounded-2xl border border-indigo-200 bg-white p-5 hover:border-indigo-400"><h3 className="font-semibold">Philips AC0920 vs AC3221: bedroom or living room?</h3><p className="mt-1 text-sm text-slate-500">Compare the listed clean-air delivery rates, room coverage and filter considerations.</p></Link>
         {articles.map(a => <Link key={a.slug} className="block rounded-2xl border border-slate-200 bg-white p-5 hover:border-indigo-300" href={`/${a.type === "best" ? "best-products" : a.type === "comparison" ? "comparisons" : a.type === "deal" ? "deals" : a.type === "review" ? "reviews" : "blog"}/${a.slug}`}>
           <h3 className="font-semibold">{a.title}</h3><p className="mt-1 text-sm text-slate-500 line-clamp-2">{a.description}</p>
         </Link>)}
