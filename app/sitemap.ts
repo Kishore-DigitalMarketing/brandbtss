@@ -6,6 +6,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Static Paths
   const staticPaths = [
+    { url: `${baseUrl}/guides/philips-ac0920-vs-ac3221`, lastModified: new Date("2026-12-29"), changeFrequency: "weekly" as const, priority: 0.8 },
     {
       url: baseUrl,
       lastModified: new Date(),
