@@ -40,7 +40,7 @@ export default function Footer() {
             </div>
             <div>
               <p className="text-sm font-semibold text-white">Independent & Fact-Checked</p>
-              <p className="text-xs text-slate-400">We sign up, benchmark, and test every productivity tool ourselves.</p>
+              <p className="text-xs text-slate-400">Practical buying advice based on documented product information.</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -49,7 +49,7 @@ export default function Footer() {
             </div>
             <div>
               <p className="text-sm font-semibold text-white">Supported by Readers</p>
-              <p className="text-xs text-slate-400">We earn affiliate commissions when you click through our links.</p>
+              <p className="text-xs text-slate-400">Qualifying purchases help support BrandBTSS.</p>
             </div>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function Footer() {
               <Logo variant="horizontal" />
             </Link>
             <p className="text-xs text-slate-400 leading-relaxed">
-              BrandBTSS is an independent product review and buying guide site. We cover Home &amp; Kitchen, Smart Home Appliances, Electronics &amp; Gadgets, Clothing &amp; Accessories, and Freelancer Productivity Tools — all with honest, hands-on expert testing.
+              BrandBTSS is an independent product review and buying guide site. We cover Home &amp; Kitchen, Smart Home Appliances, Electronics &amp; Gadgets, Clothing &amp; Accessories, and Freelancer Productivity Tools — with practical product comparisons and buying advice.
             </p>
             <p className="text-xs text-slate-500">
               © {new Date().getFullYear()} BrandBTSS. All rights reserved.
@@ -114,9 +114,9 @@ export default function Footer() {
         </div>
 
         {/* Affiliate Commission Disclaimer */}
-        <div className="mt-12 border-t border-slate-800 pt-6 text-center text-[10px] text-slate-500">
+        <div className="mt-12 border-t border-slate-800 pt-6 text-center text-sm text-slate-300">
           <p className="leading-relaxed">
-            Disclaimer: BrandBTSS is a participant in the Amazon Associates Program and other retail affiliate programs, designed to provide a means for sites to earn fees by advertising and linking to Amazon.com and partner platforms. We earn a small commission when you purchase via our recommendation links, at no additional cost to you.
+            As an Amazon Associate I earn from qualifying purchases.
           </p>
         </div>
       </div>
