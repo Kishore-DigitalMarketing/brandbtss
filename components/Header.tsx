@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, TrendingUp, Home, Cpu, Zap, Shirt, Briefcase } from "lucide-react";
+import { Menu, X, TrendingUp, Home, Cpu, Zap, Shirt } from "lucide-react";
 import Logo from "@/components/Logo";
 
 export default function Header() {
@@ -16,11 +16,11 @@ export default function Header() {
   };
 
   const navLinks = [
-    { label: "Shop by category", href: "/shop", icon: Home },
-    { label: "Smart Home", href: "/roundup/best-smart-home-appliances", icon: Zap },
-    { label: "Electronics", href: "/roundup/best-electronics-gadgets-amazon", icon: Cpu },
-    { label: "Instagram picks", href: "/ig", icon: Shirt },
-    { label: "Freelancer Tools", href: "/roundup/best-pm-tools", icon: Briefcase },
+    { label: "Buying guides", href: "/guides", icon: Home },
+    { label: "Air quality", href: "/guides#air-quality", icon: Zap },
+    { label: "Desk setup", href: "/guides#desk-setup", icon: Cpu },
+    { label: "Grooming", href: "/guides#grooming", icon: Shirt },
+    { label: "Instagram picks", href: "/ig", icon: TrendingUp },
   ];
 
   return (
@@ -69,7 +69,7 @@ export default function Header() {
             {/* Highlighted CTA */}
             <Link
               href="/shop"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white hover:bg-primary-hover hover:shadow-md hover:shadow-primary/10 active:scale-95 transition-all"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-teal-900 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800 hover:shadow-md hover:shadow-primary/10 active:scale-95 transition-all"
             >
               <TrendingUp className="h-3.5 w-3.5" />
               Compare Products
@@ -99,9 +99,9 @@ export default function Header() {
               );
             })}
             <Link
-              href="/roundup/best-electronics-gadgets-amazon"
+              href="/guides"
               onClick={handleLinkClick}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-primary-hover"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-teal-900 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-teal-800"
             >
               Compare Products
             </Link>
