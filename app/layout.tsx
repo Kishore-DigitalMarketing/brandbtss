@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     creator: "@brandbtss",
   },
   verification: {
-    google: "66zXTZglbuwn4uS0OUImvYPBYOChLjfgMldBeCY9FqM",
+    google: ["66zXTZglbuwn4uS0OUImvYPBYOChLjfgMldBeCY9FqM", "NIwnNYB3p_0N8P4O1MbK4XmX-_3bHmN_lJcJCMuamYw"],
     other: {
       "impact-site-verification": "dc749584-c500-4202-8f68-62133a110eac",
     },
@@ -78,7 +78,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+  // Public GTM container explicitly supplied for BrandBTSS production.
+  const gtmId = "GTM-NHLLG7BD";
 
   return (
     <html
@@ -90,6 +91,7 @@ export default function RootLayout({
           <noscript>
             <iframe
               src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              title="Google Tag Manager"
               height="0"
               width="0"
               style={{ display: "none", visibility: "hidden" }}

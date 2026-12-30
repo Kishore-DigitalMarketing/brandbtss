@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin/", "/go/", "/api/"],
     },
-    sitemap: "https://brandbtss.com/sitemap.xml",
+    sitemap: "https://brandbtss.vercel.app/sitemap.xml",
   };
 }
