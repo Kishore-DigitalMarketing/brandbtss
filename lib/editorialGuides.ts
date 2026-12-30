@@ -1,5 +1,177 @@
-export type Guide = {slug:string;category:string;date?:string;title:string;summary:string;imageId:string;credit:string;photoPage:string;alt:string;intro:string;criteria:string[];products:{name:string;asin:string;best:string;spec:string;why:string;tradeoff:string}[];verdict:string;faq:[string,string][]};
+export type Guide = {slug:string;category:string;date?:string;title:string;summary:string;imageId:string;credit:string;photoPage:string;alt:string;intro:string;criteria:string[];products:{name:string;asin:string;best:string;spec:string;why:string;tradeoff:string;availability?:"unavailable"}[];sources?:{label:string;url:string}[];verdict:string;faq:[string,string][]};
 export const guides: Guide[] = [
+{
+  "slug": "beginner-trekking-shoes-india",
+  "category": "Trekking & travel",
+  "date": "2026-12-30",
+  "title": "4 trekking shoes for your first weekend trip: compare fit, build and weather claims",
+  "summary": "Compare ASIAN Everest-21, Everest-01, Everest W-21 and Bacca Bucci Hunter before choosing footwear for your next trail.",
+  "imageId": "36713492",
+  "credit": "Vitaly Gariev",
+  "photoPage": "https://www.pexels.com/photo/group-of-people-hiking-in-forest-trail-36713492/",
+  "alt": "Friends walking a forest trail, illustrative lifestyle photograph",
+  "intro": "The right shoe depends on terrain, weather, fit and the trip's demands. The models below are available on Amazon India as checked on 30 December 2026; shoe size and stock change by variant. We have not worn or tested them and cannot verify grip, waterproofing or long-distance comfort. Ask your trek organizer about required footwear and try shoes on with your trekking socks before committing.",
+  "criteria": [
+    "Check the size chart, foot width, toe room and heel fit; walk in both shoes before the trip.",
+    "Match footwear to the actual route, weather and terrain rather than a marketing label.",
+    "Confirm sole construction, upper material, return conditions and independent evidence of water resistance.",
+    "For technical terrain, snow or challenging conditions, follow local guide and equipment requirements."
+  ],
+  "products": [
+    {
+      "name": "ASIAN Everest-21",
+      "asin": "B0CKNJV1KR",
+      "best": "High-neck style for a weekend footwear shortlist",
+      "spec": "High-neck lace-up design; rubber outsole; memory foam insole (listed)",
+      "why": "The listed high-neck design is worth comparing if you prefer a higher collar.",
+      "tradeoff": "Higher collar does not guarantee ankle protection or waterproofing; confirm size and actual fit."
+    },
+    {
+      "name": "ASIAN Everest-01",
+      "asin": "B0BSRS8716",
+      "best": "Lower-profile everyday walking and trail shortlist",
+      "spec": "Lace-up trekking/walking model; rubber outsole; memory foam insole (listed)",
+      "why": "Compare this model if a lower-profile shoe suits your preference and trip requirements.",
+      "tradeoff": "Waterproofing and traction under specific conditions are unverified; listing variant checked was UK 9."
+    },
+    {
+      "name": "ASIAN Everest W-21",
+      "asin": "B0HF57NDFY",
+      "best": "Women's outdoor footwear shortlist",
+      "spec": "Listed cushioned design, water-resistant upper and anti-slip outsole",
+      "why": "The women's model offers a distinct size and fit range worth checking.",
+      "tradeoff": "Water-resistant is not waterproof; we have not tested grip or fit."
+    },
+    {
+      "name": "Bacca Bucci Hunter",
+      "asin": "B0F53ZG57Z",
+      "best": "Higher boot-style alternative",
+      "spec": "Six-inch hiking boot design; seller lists waterproof and non-slip features",
+      "why": "Compare the boot design for a higher collar if your trip calls for it.",
+      "tradeoff": "Seller waterproof/non-slip claims are not independently tested here; variant checked was UK 11. Do not treat the listing as evidence it is suitable for snow or difficult trails."
+    }
+  ],
+  "verdict": "Start with the ASIAN Everest-01 or Everest-21 if the sizing and route requirements fit, compare the Everest W-21 for its women's fit range, and evaluate the Hunter if a boot-style shoe suits your needs. Don't buy based on a waterproof or grip claim alone.",
+  "faq": [
+    [
+      "Do I need expensive shoes for a first trek?",
+      "Not necessarily. Fit and the actual route requirements matter more than price or looks. Ask the trek organizer about terrain and equipment."
+    ],
+    [
+      "Is water resistance the same as waterproofing?",
+      "No. They describe different claims and actual performance depends on construction and conditions; no model has been tested by BrandBTSS."
+    ],
+    [
+      "Can I order my usual size?",
+      "Use the exact brand size chart and check returns. Leave room for hiking socks and try the shoes on before travel."
+    ]
+  ]
+},
+{
+  "slug": "portable-vs-rotating-laptop-stands",
+  "category": "Desk setup",
+  "date": "2026-12-30",
+  "title": "Portable vs rotating laptop stands: Portronics My Buddy K2 vs Dyazo",
+  "summary": "Compare a packable seven-level laptop riser with a rotating desk stand for studying or remote work.",
+  "imageId": "4792724",
+  "credit": "Anete Lusina",
+  "photoPage": "https://www.pexels.com/photo/crop-unrecognizable-man-working-on-modern-computer-4792724/",
+  "alt": "Person working at a desk, illustrative lifestyle photograph",
+  "intro": "A laptop stand changes the screen position and how you use desk space. Choose a portable riser if you regularly move between workspaces; compare a swivel stand for a fixed setup. On 30 December 2026 the Portronics K2 listing was unavailable; the Dyazo listing displayed Add to cart. We have not tested either stand.",
+  "criteria": [
+    "Check laptop screen size, weight and stand load rating for the exact variant.",
+    "Check base footprint and clearance for your keyboard and cable connections.",
+    "If the screen is raised, consider an external keyboard and mouse for a practical setup.",
+    "Confirm stock, return policy and adjustment mechanism."
+  ],
+  "products": [
+    {
+      "name": "Portronics My Buddy K2",
+      "asin": "B09GPP519M",
+      "best": "Portable riser — currently unavailable",
+      "spec": "Portable stand with seven listed adjustable levels",
+      "why": "A compact alternative to consider if the exact listing returns to stock.",
+      "tradeoff": "Currently unavailable on 30 December 2026. Check stock status and specifications rather than purchasing an unrelated variant.",
+      "availability": "unavailable"
+    },
+    {
+      "name": "Dyazo 360° rotating laptop stand",
+      "asin": "B0GL2TGZPV",
+      "best": "Adjustable fixed desk setup",
+      "spec": "Foldable height and angle adjustable riser; swivel base; anti-slip grip; fits up to 15.6-inch laptops (listed)",
+      "why": "A rotating base is worth considering if you frequently change screen orientation or share the display.",
+      "tradeoff": "Check dimensions and rated load for your model; rotating design may occupy more desk space."
+    }
+  ],
+  "verdict": "Shortlist the Dyazo if a rotating stand suits your desk. The K2 is included for comparison but is unavailable as of our check, so wait for stock or choose another verified portable design.",
+  "faq": [
+    [
+      "Can I use my laptop keyboard on a raised stand?",
+      "You can, but consider an external keyboard and mouse if the raised position is awkward."
+    ],
+    [
+      "Will the Dyazo fit every laptop?",
+      "No. The listing states up to 15.6 inches. Confirm the exact weight, dimensions and stand load rating."
+    ],
+    [
+      "Is the K2 currently in stock?",
+      "No, as of the 30 December 2026 listing check. Availability can change."
+    ]
+  ]
+},
+{
+  "slug": "tapo-p110-smart-plug-buying-guide",
+  "category": "Smart home",
+  "date": "2026-12-30",
+  "title": "Tapo P110 smart plug: is energy monitoring useful for your home?",
+  "summary": "A research-based look at the P110's app controls and energy monitoring, with important appliance-compatibility checks.",
+  "imageId": "36272732",
+  "credit": "Jan van der Wolf",
+  "photoPage": "https://www.pexels.com/photo/electric-socket-with-plug-on-grey-wall-36272732/",
+  "alt": "Illustrative wall socket; not the Tapo P110 or an India-specific socket",
+  "intro": "Tapo's P110 lets you monitor energy use and control compatible connected devices through its app. The Amazon India listing was available on 30 December 2026. This is a buying guide, not electrical installation advice or a hands-on test. Check the manufacturer’s India-specific load compatibility guidance and the appliance manual before use.",
+  "criteria": [
+    "Confirm the India-specific model, plug/socket compatibility and manufacturer-approved load type for your appliance.",
+    "Check Wi-Fi and app requirements, and whether the device is safe to remotely control.",
+    "Do not assume a nominal 16A rating permits every appliance; manufacturer limits depend on load type.",
+    "Consult manufacturer support or a qualified electrician if compatibility is uncertain."
+  ],
+  "products": [
+    {
+      "name": "Tapo P110 16A smart plug",
+      "asin": "B0CH3N4D3X",
+      "best": "Energy-monitoring and scheduling for compatible devices",
+      "spec": "Listed 16A Wi-Fi plug; Tapo app energy monitoring; timer, schedules and Alexa/Google Assistant support",
+      "why": "The manufacturer describes real-time power and energy monitoring, which can help users understand usage of supported devices.",
+      "tradeoff": "Not a universal high-power appliance controller. Check Tapo's load-type restrictions and appliance documentation before use; energy savings are not guaranteed."
+    }
+  ],
+  "verdict": "Consider the P110 if you want energy visibility and app-based scheduling for an explicitly compatible device. Confirm manufacturer load restrictions before purchase and do not assume it works safely with every appliance.",
+  "faq": [
+    [
+      "Does energy monitoring automatically reduce my electricity bill?",
+      "No. Monitoring provides information; savings depend on actual usage and electricity tariffs."
+    ],
+    [
+      "Can I use it with every 16A appliance?",
+      "No. Tapo specifies different limits for different load types. Consult its India-specific compatibility guidance and appliance manufacturer."
+    ],
+    [
+      "Is it a replacement for electrical safety devices?",
+      "No. Use only within manufacturer guidance and consult a qualified electrician if unsure."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "Tapo India — P110 product information",
+      "url": "https://www.tapo.com/in/product/tapo-p110-smart-plug"
+    },
+    {
+      "label": "Tapo India — supported load types",
+      "url": "https://www.tapo.com/in/faqs/load-types-supported-by-tapo-plug"
+    }
+  ]
+},
 {
   "slug": "five-room-lighting-upgrades-india",
   "category": "Room makeover",
