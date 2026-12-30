@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
+import { guides,guidePath,guideDate } from "@/lib/editorialGuides";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://brandbtss.com";
+  const baseUrl = "https://brandbtss.vercel.app";
 
   // Static Paths
   const staticPaths = [
-    { url: `${baseUrl}/guides/philips-ac0920-vs-ac3221`, lastModified: new Date("2026-12-29"), changeFrequency: "weekly" as const, priority: 0.8 },
+    ...guides.map(g=>({url:baseUrl+guidePath(g),lastModified:new Date(guideDate),changeFrequency:"weekly" as const,priority:0.8})),
+    ...["/guides","/shop","/ig"].map(path=>({url:baseUrl+path,lastModified:new Date(guideDate),changeFrequency:"weekly" as const,priority:0.8})),
     {
       url: baseUrl,
       lastModified: new Date(),
