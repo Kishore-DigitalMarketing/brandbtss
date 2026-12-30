@@ -7,7 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Static Paths
   const staticPaths = [
-    ...guides.map(g=>({url:baseUrl+guidePath(g),lastModified:new Date(guideDate),changeFrequency:"weekly" as const,priority:0.8})),
+    ...guides.map(g=>({url:baseUrl+guidePath(g),lastModified:new Date(g.date??guideDate),changeFrequency:"weekly" as const,priority:0.8})),
     ...["/guides","/shop","/ig"].map(path=>({url:baseUrl+path,lastModified:new Date(guideDate),changeFrequency:"weekly" as const,priority:0.8})),
     {
       url: baseUrl,
