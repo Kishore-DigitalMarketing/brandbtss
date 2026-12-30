@@ -1,5 +1,80 @@
-export type Guide = {slug:string;category:string;title:string;summary:string;imageId:string;credit:string;photoPage:string;alt:string;intro:string;criteria:string[];products:{name:string;asin:string;best:string;spec:string;why:string;tradeoff:string}[];verdict:string;faq:[string,string][]};
+export type Guide = {slug:string;category:string;date?:string;title:string;summary:string;imageId:string;credit:string;photoPage:string;alt:string;intro:string;criteria:string[];products:{name:string;asin:string;best:string;spec:string;why:string;tradeoff:string}[];verdict:string;faq:[string,string][]};
 export const guides: Guide[] = [
+{
+  "slug": "five-room-lighting-upgrades-india",
+  "category": "Room makeover",
+  "date": "2026-12-30",
+  "title": "5 practical room lighting upgrades: study desk, bedside and living-room corner",
+  "summary": "Refresh a small room with five listed lighting options, from compact desk lamps to a floor lamp with display shelves. Pick the light that matches your routine.",
+  "imageId": "2123430",
+  "credit": "Cats Coming",
+  "photoPage": "https://www.pexels.com/photo/white-floor-lamp-beside-white-painted-wall-2123430/",
+  "alt": "Illustrative floor lamp in a minimalist room",
+  "intro": "Start with the part of the room you use most: a study desk, bedside table or quiet living-room corner. These five Amazon India listings were checked on 30 December 2026 and selected for distinct use cases or useful alternatives. This is a research-based shortlist, not a hands-on makeover or claim that all five are needed.",
+  "criteria": [
+    "Measure available desk or floor space and where the power socket is.",
+    "Choose directed task lighting for reading and softer ambient light for relaxation.",
+    "Check bulb compatibility, whether the bulb or charging cable is included, and the return policy.",
+    "For a rechargeable lamp, check stated battery capacity and expected runtime; actual performance varies."
+  ],
+  "products": [
+    {
+      "name": "One94Store 3-in-1 LED desk lamp",
+      "asin": "B0FR58SSFP",
+      "best": "Compact study or college desk",
+      "spec": "USB rechargeable; three light modes; pen and phone holder; touch sensor",
+      "why": "A combined light and organizer can reduce desk clutter without drilling or adding furniture.",
+      "tradeoff": "Check the actual brightness, charging accessories and runtime for your preferred setting."
+    },
+    {
+      "name": "Kian 3-in-1 LED desk lamp",
+      "asin": "B0GRB1CBG6",
+      "best": "Alternative compact desk lamp",
+      "spec": "USB rechargeable; three light modes; pen and phone holder; touch sensor",
+      "why": "Useful if you want a similar form factor and prefer its current price or seller conditions.",
+      "tradeoff": "Compare warranty, base stability and return terms against the One94Store option."
+    },
+    {
+      "name": "Crosscut Furniture tripod floor lamp with shelves",
+      "asin": "B0B6SXGSD5",
+      "best": "Living-room corner",
+      "spec": "Metal corner floor lamp; three shelves; brown jute shade; B22 bulb listed",
+      "why": "Adds ambient lighting and display space in one floor-standing piece.",
+      "tradeoff": "Needs floor space; verify shelf load limits, assembly and bulb inclusion before purchase."
+    },
+    {
+      "name": "Lexton 13-inch cylindrical bedside lamp",
+      "asin": "B0G64H6BQY",
+      "best": "Soft bedside ambience",
+      "spec": "Textured fabric shade; wooden base; E27 holder; bulb not included",
+      "why": "The fabric shade and separate bulb holder let you choose a compatible bulb to suit the look of the room.",
+      "tradeoff": "Buy a suitable bulb separately; confirm supported wattage and dimensions."
+    },
+    {
+      "name": "NYRWANA gold rechargeable table lamp",
+      "asin": "B0CT2SBYKT",
+      "best": "Portable table lighting",
+      "spec": "Listed 2000 mAh battery; USB-C charging; three colour modes; stepless dimming",
+      "why": "A cordless-style accent lamp is practical when a tabletop is away from an outlet.",
+      "tradeoff": "Battery capacity is a listing claim; check charging time and actual expected runtime."
+    }
+  ],
+  "verdict": "For a study desk, compare One94Store and Kian first. For a bedside table, Lexton offers a replaceable bulb while NYRWANA offers a rechargeable form factor. If the room has an unused corner, Crosscut combines a floor lamp with display shelving. Pick one for your main need before adding more.",
+  "faq": [
+    [
+      "Do I need all five lamps?",
+      "No. These are alternatives for different room zones. Start with one that solves a specific lighting or organization problem."
+    ],
+    [
+      "Can renters use these products?",
+      "The listed desk and table lamps are freestanding; check space, electrical requirements and any assembly instructions. Avoid permanent changes without landlord approval."
+    ],
+    [
+      "Are these lamps personally tested?",
+      "No. The shortlist is based on listed features and available marketplace signals. We have not measured brightness, battery life or durability."
+    ]
+  ]
+},
   {
     "slug": "philips-ac0920-vs-ac3221",
     "category": "Air quality",
