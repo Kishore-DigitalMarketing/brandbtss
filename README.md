@@ -26,8 +26,10 @@ Fill in your Sanity project details:
 
 ### 2. Install Dependencies
 ```bash
-npm install --legacy-peer-deps
+npm ci
 ```
+
+Use Node.js 22.13+ or 24 LTS. React and React DOM must remain on the same version; do not bypass peer dependency checks. The `allowScripts` entries in `package.json` pin the reviewed native build and Prisma hooks for npm 11.
 
 ### 3. Run Development Server
 ```bash
@@ -101,3 +103,9 @@ Outbound affiliate links are routed through `/go/{affiliateSlug}` for cloaking a
    - `NEXT_PUBLIC_SANITY_DATASET`
    - `NEXT_PUBLIC_SANITY_API_VERSION`
 4. Deploy the application.
+
+## Netlify Deployment
+
+The repository defines `npm run build` and `.next` in `netlify.toml` for the Next.js runtime (not a static export). Configure the same environment variables as Vercel, including `DATABASE_URL` for database-backed routes and admin secrets for authenticated functionality.
+
+The Next.js adapter is pinned explicitly because the deploy preview logs showed a raw `.next` upload with zero functions and HTTP 404. Verify that subsequent Netlify deploys package the server runtime, not just the build directory.

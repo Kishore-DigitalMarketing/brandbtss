@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { verifyAdminSession } from "@/lib/adminSession";
 
-export function proxy(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const url = req.nextUrl.clone();
   let modified = false;
 
@@ -24,33 +25,17 @@ export function proxy(req: NextRequest) {
   }
   // 3. Protect all routes under /admin
   if (url.pathname.startsWith("/admin")) {
-    const adminUser = process.env.ADMIN_USER || "admin";
-    const adminPassword = process.env.ADMIN_PASSWORD || "password123";
+    const adminUser = process.env.ADMIN_USER;
+    const adminPassword = process.env.ADMIN_PASSWORD;
 
-    let isAuthenticated = false;
-    let authValue = "";
-
-    // Check Basic Auth header first (for API / automated scripts)
-    const basicAuth = req.headers.get("authorization");
-    if (basicAuth) {
-      authValue = basicAuth.split(" ")[1];
-    } else {
-      // Otherwise check cookie
-      const adminTokenCookie = req.cookies.get("admin_token");
-      if (adminTokenCookie) {
-        authValue = adminTokenCookie.value;
-      }
-    }
-
-    if (authValue) {
+    let isAuthenticated = await verifyAdminSession(req.cookies.get("admin_token")?.value);
+    const authorization = req.headers.get("authorization");
+    if (!isAuthenticated && authorization?.startsWith("Basic ") && adminUser && adminPassword) {
       try {
-        const [user, pwd] = atob(authValue).split(":");
-        if (user === adminUser && pwd === adminPassword) {
-          isAuthenticated = true;
-        }
-      } catch (e) {
-        console.error("Failed to verify admin auth in middleware", e);
-      }
+        const decoded = atob(authorization.slice(6));
+        const separator = decoded.indexOf(":");
+        isAuthenticated = separator > -1 && decoded.slice(0, separator) === adminUser && decoded.slice(separator + 1) === adminPassword;
+      } catch { isAuthenticated = false; }
     }
 
     // Exclude /admin/login from blocking

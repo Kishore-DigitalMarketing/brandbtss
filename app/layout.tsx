@@ -25,13 +25,13 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://brandbtss.com"),
+  metadataBase: new URL("https://brandbtss.vercel.app"),
   title: {
     template: "%s | BrandBTSS",
-    default: "BrandBTSS | Hand-Tested Reviews & Affiliated Shopping Deals",
+    default: "BrandBTSS | Research-Based Buying Guides",
   },
-  description: "Explore unbiased product reviews, side-by-side comparisons, and verified buying guides on running shoes, watches, backpacks, fashion, and cosmetics.",
-  keywords: ["affiliate guides", "running shoes under 5000", "best student watches", "seiko 5 automatic review", "Puma Velocity Nitro 3", "product comparison"],
+  description: "Compare desk setup gear, air purifiers, cordless vacuums and grooming appliances in India with independent buying guides.",
+  keywords: ["desk setup India", "best air purifier India", "cordless vacuum comparison", "electric trimmer reviews", "product comparison"],
   authors: [{ name: "BrandBTSS Editorial Team" }],
   creator: "BrandBTSS Group",
   publisher: "BrandBTSS",
@@ -43,17 +43,17 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "BrandBTSS | Hand-Tested Reviews & Affiliated Shopping Deals",
-    description: "Explore unbiased product reviews, side-by-side comparisons, and verified buying guides on running shoes, watches, backpacks, fashion, and cosmetics.",
-    url: "https://brandbtss.com",
+    title: "BrandBTSS | Research-Based Buying Guides",
+    description: "Compare products for your desk, home and grooming routine using documented specifications and practical buying advice.",
+    url: "https://brandbtss.vercel.app",
     siteName: "BrandBTSS",
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BrandBTSS | Hand-Tested Reviews & Affiliated Shopping Deals",
-    description: "Independent hand-tested guides and deals.",
+    title: "BrandBTSS | Research-Based Buying Guides",
+    description: "Independent research-based buying guides.",
     creator: "@brandbtss",
   },
   verification: {

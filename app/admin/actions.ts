@@ -4,39 +4,23 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { headers, cookies } from "next/headers";
+import { verifyAdminSession, issueAdminSession } from "@/lib/adminSession";
 
 // Helper to ensure input is secure or validate credentials if needed
 async function verifyAdminAuth() {
-  const headersList = await headers();
-  const basicAuth = headersList.get("authorization");
-  
-  let authValue = "";
-  if (basicAuth) {
-    authValue = basicAuth.split(" ")[1];
-  } else {
-    // Try cookie fallback for Server Actions triggered via fetch
-    const cookieStore = await cookies();
-    const adminTokenCookie = cookieStore.get("admin_token");
-    if (adminTokenCookie) {
-      authValue = adminTokenCookie.value;
-    }
+  const cookieStore = await cookies();
+  if (await verifyAdminSession(cookieStore.get("admin_token")?.value)) return;
+  const authorization = (await headers()).get("authorization");
+  const adminUser = process.env.ADMIN_USER;
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (authorization?.startsWith("Basic ") && adminUser && adminPassword) {
+    try {
+      const decoded = atob(authorization.slice(6));
+      const separator = decoded.indexOf(":");
+      if (separator > -1 && decoded.slice(0, separator) === adminUser && decoded.slice(separator + 1) === adminPassword) return;
+    } catch { /* Invalid credentials */ }
   }
-  
-  if (!authValue) {
-    throw new Error("Unauthorized access. Admin authentication required.");
-  }
-  
-  try {
-    const [user, pwd] = atob(authValue).split(":");
-    const adminUser = process.env.ADMIN_USER || "admin";
-    const adminPassword = process.env.ADMIN_PASSWORD || "password123";
-    
-    if (user !== adminUser || pwd !== adminPassword) {
-      throw new Error("Unauthorized: Invalid admin credentials.");
-    }
-  } catch (e) {
-    throw new Error("Unauthorized: Invalid admin credentials.");
-  }
+  throw new Error("Unauthorized access. Admin authentication required.");
 }
 
 // PRODUCT CRUD ACTIONS
@@ -569,17 +553,17 @@ export async function adminLogin(prevState: any, formData: FormData) {
   const username = formData.get("username") as string;
   const password = formData.get("password") as string;
 
-  const adminUser = process.env.ADMIN_USER || "admin";
-  const adminPassword = process.env.ADMIN_PASSWORD || "password123";
+  const adminUser = process.env.ADMIN_USER;
+  const adminPassword = process.env.ADMIN_PASSWORD;
 
-  if (username === adminUser && password === adminPassword) {
-    const authValue = btoa(`${username}:${password}`);
+  if (adminUser && adminPassword && username === adminUser && password === adminPassword) {
+    const { token, maxAge } = await issueAdminSession();
     const cookieStore = await cookies();
-    cookieStore.set("admin_token", authValue, {
+    cookieStore.set("admin_token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",
-      maxAge: 60 * 60 * 24, // 24 hours
+      maxAge,
       path: "/",
     });
     return { success: true, error: null };
