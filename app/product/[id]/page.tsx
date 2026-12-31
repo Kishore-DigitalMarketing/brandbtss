@@ -6,7 +6,6 @@ import { Star, ShieldCheck, CheckCircle2, XCircle, ArrowRight, ExternalLink, Hel
 import { db, mapDbProduct } from "@/lib/db";
 import ProductCard from "@/components/ProductCard";
 import StructuredData from "@/components/StructuredData";
-import { formatINR } from "@/lib/utils";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -20,10 +19,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!dbProduct) return {};
 
-  const title = `${dbProduct.brand} ${dbProduct.name} Review, Specs & Best Deals (Tested) | BrandBTSS`;
-  const description = `Expert hands-on review, pros and cons, detailed specifications, recommendation score, and active merchant coupon deals for the ${dbProduct.brand} ${dbProduct.name}.`;
-  const canonicalUrl = `https://brandbtss.com/product/${id}`;
-  const imageUrl = dbProduct.image.startsWith("http") ? dbProduct.image : `https://brandbtss.com${dbProduct.image}`;
+  const title = `${dbProduct.brand} ${dbProduct.name} Buying Guide, Specs & Buying Options`;
+  const description = `Explore the listed specifications, product considerations and merchant buying options for the ${dbProduct.brand} ${dbProduct.name}.`;
+  const canonicalUrl = `https://brandbtss.vercel.app/product/${id}`;
+  const imageUrl = dbProduct.image.startsWith("http") ? dbProduct.image : `https://brandbtss.vercel.app${dbProduct.image.startsWith("/") ? "" : "/"}${dbProduct.image}`;
 
   return {
     title,
@@ -73,7 +72,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const faqList = [
     {
       question: `Is the ${product.brand} ${product.name} worth buying?`,
-      answer: `Yes, it has a tested Buying Recommendation Score of ${product.score}/100. It excels in durability, feature set, and overall price-to-performance ratio.`
+      answer: `Whether it suits you depends on your requirements. Compare the listed specifications, pros, cons, warranty and current merchant terms before buying.`
     },
     {
       question: `What are the key specifications of the ${product.name}?`,
@@ -93,7 +92,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             <div className="space-y-4 max-w-3xl">
               <div className="flex items-center gap-2">
                 <span className="rounded bg-primary px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-text flex items-center gap-1">
-                  <Sparkles className="h-3 w-3" /> Tested Specs
+                  <Sparkles className="h-3 w-3" /> Listed Specs
                 </span>
                 <span className="text-xs text-slate-500">•</span>
                 <span className="text-xs text-slate-400 capitalize">{product.brand}</span>
@@ -179,7 +178,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                               <span className="text-xs text-slate-400">Direct referral link</span>
                             </div>
                             <div className="flex items-center gap-3">
-                              <span className="text-base font-extrabold text-slate-950">{formatINR(aff.price || product.price)}</span>
+                              <span className="text-base font-extrabold text-slate-950">Check current price</span>
                               <a
                                 href={directUrl}
                                 target="_blank"
@@ -205,7 +204,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
             {/* Product Key Features */}
             <section className="space-y-6">
-              <h2 className="text-2xl font-black text-slate-900 tracking-tight">Key Tested Features</h2>
+              <h2 className="text-2xl font-black text-slate-900 tracking-tight">Key Listed Features</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 {product.features.map((feat, idx) => (
                   <div key={idx} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 hover:shadow-md transition-shadow">
@@ -301,18 +300,18 @@ export default async function ProductDetailPage({ params }: PageProps) {
             {/* Quick rating details */}
             <section className="bg-slate-900 text-white rounded-3xl p-6 space-y-4">
               <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                <span className="rounded bg-amber-500/20 px-2 py-0.5 border border-amber-500/30">Verified E-E-A-T Review</span>
+                <span className="rounded bg-amber-500/20 px-2 py-0.5 border border-amber-500/30">Catalog Buying Advice</span>
               </div>
               <h3 className="font-bold text-sm uppercase tracking-wider">Editorial Recommendation</h3>
               <div className="space-y-3">
                 <div className="text-3xl font-black text-amber-400">{product.score}%</div>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Based on our hands-on testing parameters including build durability, operational ease, price-to-spec ratios, and comparative brand analysis, we rate the {product.name} as a highly recommended buy.
+                  The catalog recommendation is a starting point, not proof of independent hands-on testing. Check the listed features and current merchant details against your needs.
                 </p>
                 <div className="border-t border-slate-800 pt-3 flex flex-col gap-1.5 text-[10px] text-slate-450">
-                  <span>Reviewed by the <strong className="text-slate-200">BrandBTSS Editorial Board</strong></span>
+                  <span>Product information from the <strong className="text-slate-200">BrandBTSS Editorial Board</strong></span>
                   <Link href="/about" className="text-amber-400 hover:text-amber-500 font-bold hover:underline inline-flex items-center gap-0.5 transition-colors">
-                    Learn about our hands-on testing methodology &rarr;
+                    About BrandBTSS &rarr;
                   </Link>
                 </div>
               </div>
