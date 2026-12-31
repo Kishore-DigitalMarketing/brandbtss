@@ -482,7 +482,7 @@ async function main() {
       dealTag: "Best Seller - 27% Off",
       score: 95,
       affiliateUrls: JSON.stringify([
-        { network: "Amazon", url: "https://amazon.in/dp/B08XYXFSN4?tag=brandbtss-21", price: 7299 },
+        { network: "Amazon", url: "https://amazon.in/dp/B08XYXFSN4?tag=branbtss17-21", price: 7299 },
         { network: "Flipkart", url: "https://flipkart.com/philips-hd9252-air-fryer/p/itmd1", price: 7499 }
       ])
     },
@@ -521,7 +521,7 @@ async function main() {
       dealTag: "Budget King - 44% Off",
       score: 89,
       affiliateUrls: JSON.stringify([
-        { network: "Amazon", url: "https://amazon.in/dp/B09GDQDZ6R?tag=brandbtss-21", price: 4999 },
+        { network: "Amazon", url: "https://amazon.in/dp/B09GDQDZ6R?tag=branbtss17-21", price: 4999 },
         { network: "Flipkart", url: "https://flipkart.com/solara-digital-air-fryer/p/itm2", price: 5199 }
       ])
     },
@@ -562,7 +562,7 @@ async function main() {
       dealTag: "Under ₹2000 Best Seller",
       score: 86,
       affiliateUrls: JSON.stringify([
-        { network: "Amazon", url: "https://amazon.in/dp/B09NV9J5F2?tag=brandbtss-21", price: 1799 },
+        { network: "Amazon", url: "https://amazon.in/dp/B09NV9J5F2?tag=branbtss17-21", price: 1799 },
         { network: "Flipkart", url: "https://flipkart.com/noise-colorfit-pulse-grand/p/itm3", price: 1899 }
       ])
     },
@@ -601,7 +601,7 @@ async function main() {
       dealTag: "Premium Pick - Save 32%",
       score: 93,
       affiliateUrls: JSON.stringify([
-        { network: "Amazon", url: "https://amazon.in/dp/B0CBJDVKK7?tag=brandbtss-21", price: 24999 },
+        { network: "Amazon", url: "https://amazon.in/dp/B0CBJDVKK7?tag=branbtss17-21", price: 24999 },
         { network: "Flipkart", url: "https://flipkart.com/samsung-galaxy-watch6/p/itm4", price: 25499 }
       ])
     },
@@ -642,7 +642,7 @@ async function main() {
       dealTag: "Hot Release - 20% Off",
       score: 91,
       affiliateUrls: JSON.stringify([
-        { network: "Amazon", url: "https://amazon.in/dp/B0D1YGDFSL?tag=brandbtss-21", price: 3999 },
+        { network: "Amazon", url: "https://amazon.in/dp/B0D1YGDFSL?tag=branbtss17-21", price: 3999 },
         { network: "Flipkart", url: "https://flipkart.com/jbl-go-4/p/itm5", price: 3899 }
       ])
     },
@@ -681,7 +681,7 @@ async function main() {
       dealTag: "Long Battery King",
       score: 90,
       affiliateUrls: JSON.stringify([
-        { network: "Amazon", url: "https://amazon.in/dp/B0CCSKHNVH?tag=brandbtss-21", price: 4490 },
+        { network: "Amazon", url: "https://amazon.in/dp/B0CCSKHNVH?tag=branbtss17-21", price: 4490 },
         { network: "Flipkart", url: "https://flipkart.com/sony-srs-xb100/p/itm6", price: 4590 }
       ])
     },
@@ -722,7 +722,7 @@ async function main() {
       dealTag: "Festival Sale - 48% Off",
       score: 87,
       affiliateUrls: JSON.stringify([
-        { network: "Amazon", url: "https://amazon.in/dp/B0BGDW27M5?tag=brandbtss-21", price: 1299 }
+        { network: "Amazon", url: "https://amazon.in/dp/B0BGDW27M5?tag=branbtss17-21", price: 1299 }
       ])
     },
 
@@ -762,7 +762,7 @@ async function main() {
       dealTag: "Home Gym Deal - 45% Off",
       score: 88,
       affiliateUrls: JSON.stringify([
-        { network: "Amazon", url: "https://amazon.in/dp/B075S76XYK?tag=brandbtss-21", price: 18999 },
+        { network: "Amazon", url: "https://amazon.in/dp/B075S76XYK?tag=branbtss17-21", price: 18999 },
         { network: "Flipkart", url: "https://flipkart.com/fitkit-ft100-motorized-treadmill/p/itm7", price: 19499 }
       ])
     }
