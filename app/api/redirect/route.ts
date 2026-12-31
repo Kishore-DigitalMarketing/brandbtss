@@ -11,6 +11,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Missing redirect URL" }, { status: 400 });
   }
 
+  let destinationUrl = url;
+
   // Validate affiliate URL domain to prevent Open Redirect vulnerability
   try {
     const parsedUrl = new URL(url);
@@ -48,6 +50,18 @@ export async function GET(request: NextRequest) {
     if (!isWhitelisted) {
       return NextResponse.json({ error: "Invalid redirection target domain." }, { status: 400 });
     }
+
+    // Migrate the retired BrandBTSS tag only after matching the stored product URL.
+    // Use the current account ID confirmed by the owner, not a potentially stale env value.
+    if (
+      (network === "Amazon" || network === "Amazon Associates") &&
+      (hostname === "amazon.in" || hostname === "www.amazon.in") &&
+      /^\/dp\/[A-Z0-9]{10}\/?$/.test(parsedUrl.pathname) &&
+      parsedUrl.searchParams.get("tag") === "brandbtss-21"
+    ) {
+      parsedUrl.searchParams.set("tag", "branbtss17-21");
+      destinationUrl = parsedUrl.toString();
+    }
   } catch {
     return NextResponse.json({ error: "Invalid redirect URL format." }, { status: 400 });
   }
@@ -66,7 +80,7 @@ export async function GET(request: NextRequest) {
         data: {
           productId,
           affiliateNetwork: network,
-          affiliateUrl: url,
+          affiliateUrl: destinationUrl,
           ip,
           userAgent,
         },
@@ -78,5 +92,5 @@ export async function GET(request: NextRequest) {
   }
 
   // Redirect to the affiliate URL using a 307 temporary redirect
-  return NextResponse.redirect(url, 307);
+  return NextResponse.redirect(destinationUrl, 307);
 }
