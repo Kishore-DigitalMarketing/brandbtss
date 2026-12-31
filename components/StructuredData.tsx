@@ -22,60 +22,26 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
       },
       "publisher": {
         "@type": "Organization",
-        "name": "BrandBTSS",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://brandbtss.com/logo.png" // Fallback logo URL
-        }
+        "name": "BrandBTSS"
       }
     };
   } else if (type === "product") {
-    const fallbackImage = data.image.startsWith("http") ? data.image : `https://brandbtss.com${data.image}`;
-    
-    const parsedOffers = data.affiliateUrlsParsed && data.affiliateUrlsParsed.length > 0
-      ? data.affiliateUrlsParsed.map((aff: any) => ({
-          "@type": "Offer",
-          "priceCurrency": "INR",
-          "price": aff.price || data.price,
-          "availability": "https://schema.org/InStock",
-          "url": `https://brandbtss.com/api/redirect?productId=${data.id}&network=${encodeURIComponent(aff.network)}&url=${encodeURIComponent(aff.url)}`
-        }))
-      : [];
-
-    const offerSection = parsedOffers.length > 1
-      ? {
-          "@type": "AggregateOffer",
-          "priceCurrency": "INR",
-          "lowPrice": Math.min(...parsedOffers.map((o: any) => Number(o.price))),
-          "highPrice": Math.max(...parsedOffers.map((o: any) => Number(o.price))),
-          "offerCount": parsedOffers.length,
-          "offers": parsedOffers
-        }
-      : parsedOffers.length === 1
-      ? parsedOffers[0]
-      : {
-          "@type": "Offer",
-          "priceCurrency": "INR",
-          "price": data.price,
-          "availability": "https://schema.org/InStock",
-          "url": data.affiliateUrl.startsWith("http") ? data.affiliateUrl : `https://brandbtss.com${data.affiliateUrl}`
-        };
+    // Catalog records have no verified merchant stock, current price timestamp,
+    // or reader review-count evidence. Do not emit Offer or AggregateRating
+    // claims based on generic catalog defaults.
+    const image = typeof data.image === "string" && data.image
+      ? data.image.startsWith("http") ? data.image : `https://brandbtss.vercel.app${data.image.startsWith("/") ? "" : "/"}${data.image}`
+      : undefined;
 
     schema = {
       "@context": "https://schema.org",
       "@type": "Product",
       "name": data.name,
-      "image": fallbackImage,
+      "image": image,
       "description": data.description,
       "brand": {
         "@type": "Brand",
         "name": data.brand
-      },
-      "offers": offerSection,
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": data.rating,
-        "reviewCount": 24 // Simulated reviews count
       }
     };
   } else if (type === "review") {
@@ -126,7 +92,7 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
     />
   );
 }
