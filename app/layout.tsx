@@ -39,9 +39,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "BrandBTSS | Research-Based Buying Guides",
     description: "Compare products for your desk, home and grooming routine using documented specifications and practical buying advice.",
